@@ -58,6 +58,7 @@
 |spring.cloud.consul.discovery.management-suffix | `+++management+++` | Suffix to use when registering management service.
 |spring.cloud.consul.discovery.management-tags |  | Tags to use when registering management service.
 |spring.cloud.consul.discovery.metadata |  | Metadata to use when registering service.
+|spring.cloud.consul.discovery.normalize-service-name | `+++true+++` | Whether the service name is changed to a valid DNS name when registering service. When false, the name is registered as written, so it can hold characters such as '/', but a name that is not a valid DNS name cannot be found through the Consul DNS interface.
 |spring.cloud.consul.discovery.order | `+++0+++` | Order of the discovery client used by `CompositeDiscoveryClient` for sorting available clients.
 |spring.cloud.consul.discovery.port |  | Port to register the service under (defaults to listening port).
 |spring.cloud.consul.discovery.prefer-agent-address | `+++false+++` | Source of how we will determine the address to use.
