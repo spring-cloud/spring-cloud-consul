@@ -55,6 +55,8 @@ xref:config.adoc[Distributed Configuration with Consul].
 
 The default service name, instance id and port, taken from the `Environment`, are `${spring.application.name}`, the Spring Context ID and `${server.port}` respectively.
 
+Consul also serves registered services through its DNS interface, so by default the service name is changed to a valid DNS name before it is registered: each run of characters that are not letters or digits becomes a single hyphen. To register the service name as written, for example `users/v1/profile`, set `spring.cloud.consul.discovery.normalize-service-name=false`. A service name that is not a valid DNS name can then be found through the Consul HTTP API, but not through the DNS interface. The instance id is changed to a valid DNS name either way.
+
 === Configuring the Service Hostname and IP Address
 
 By default, Spring Cloud Consul determines the hostname and IP address of the local service instance. You can customize these values using the `spring.cloud.consul.discovery.hostname` and `spring.cloud.consul.discovery.ip-address` properties.

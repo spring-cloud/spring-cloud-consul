@@ -158,6 +158,12 @@ public class ConsulDiscoveryProperties {
 	private boolean includeHostnameInInstanceId = false;
 
 	/**
+	 * Whether the service name is changed to a valid DNS name when registering service,
+	 * otherwise it is registered as written. Defaults to true.
+	 */
+	private boolean normalizeServiceName = true;
+
+	/**
 	 * Consistency mode for health service request.
 	 */
 	private ConsistencyMode consistencyMode = ConsistencyMode.DEFAULT;
@@ -519,6 +525,14 @@ public class ConsulDiscoveryProperties {
 		this.includeHostnameInInstanceId = includeHostnameInInstanceId;
 	}
 
+	public boolean isNormalizeServiceName() {
+		return this.normalizeServiceName;
+	}
+
+	public void setNormalizeServiceName(boolean normalizeServiceName) {
+		this.normalizeServiceName = normalizeServiceName;
+	}
+
 	public ConsistencyMode getConsistencyMode() {
 		return consistencyMode;
 	}
@@ -687,6 +701,7 @@ public class ConsulDiscoveryProperties {
 			.append("ipAddress", this.ipAddress)
 			.append("lifecycle", this.lifecycle)
 			.append("metadata", this.metadata)
+			.append("normalizeServiceName", this.normalizeServiceName)
 			.append("managementEnableTagOverride", this.managementEnableTagOverride)
 			.append("managementMetadata", this.managementMetadata)
 			.append("managementPort", this.managementPort)

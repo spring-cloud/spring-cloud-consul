@@ -86,7 +86,7 @@ public class ConsulAutoRegistration extends ConsulRegistration {
 		if (!properties.isPreferAgentAddress()) {
 			service.setAddress(properties.getHostname());
 		}
-		service.setName(normalizeForDns(appName));
+		service.setName(getServiceName(properties, appName));
 		service.setTags(new ArrayList<>(properties.getTags()));
 		service.setEnableTagOverride(properties.getEnableTagOverride());
 		service.setMeta(getMetadata(properties));
@@ -168,6 +168,10 @@ public class ConsulAutoRegistration extends ConsulRegistration {
 					IdUtils.getDefaultInstanceId(context.getEnvironment(), properties.isIncludeHostnameInInstanceId()));
 		}
 		return normalizeForDns(properties.getInstanceId());
+	}
+
+	private static String getServiceName(ConsulDiscoveryProperties properties, String name) {
+		return properties.isNormalizeServiceName() ? normalizeForDns(name) : name;
 	}
 
 	public static String normalizeForDns(String s) {
@@ -331,9 +335,9 @@ public class ConsulAutoRegistration extends ConsulRegistration {
 	public static String getManagementServiceName(ConsulDiscoveryProperties properties, Environment env) {
 		final String appName = properties.getServiceName();
 		if (StringUtils.hasText(appName)) {
-			return normalizeForDns(appName + SEPARATOR + properties.getManagementSuffix());
+			return getServiceName(properties, appName + SEPARATOR + properties.getManagementSuffix());
 		}
-		return normalizeForDns(getAppName(properties, env)) + SEPARATOR + properties.getManagementSuffix();
+		return getServiceName(properties, getAppName(properties, env)) + SEPARATOR + properties.getManagementSuffix();
 	}
 
 	/**
