@@ -158,10 +158,8 @@ public class ConsulDiscoveryProperties {
 	private boolean includeHostnameInInstanceId = false;
 
 	/**
-	 * Whether the service name is changed to a valid DNS name when registering service.
-	 * When false, the name is registered as written, so it can hold characters such as
-	 * '/', but a name that is not a valid DNS name cannot be found through the Consul DNS
-	 * interface.
+	 * Whether the service name is changed to a valid DNS name when registering service,
+	 * otherwise it is registered as written. Defaults to true.
 	 */
 	private boolean normalizeServiceName = true;
 
